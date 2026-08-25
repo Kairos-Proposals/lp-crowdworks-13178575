@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos Proposal | サービスサイト WordPressオリジナルテーマ構築</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#121A2C;
+    --blue-deep:#25335A;
+    --indigo:#4A6CF7;
+    --amber:#FF8A3D;
+    --paper:#F4F6FA;
+    --paper-line:#DDE3F0;
+    --ink:#1A2332;
+    --sub:#5C6478;
+    --grid:rgba(74,108,247,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.8;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New','Space Grotesk',sans-serif;
+    font-weight:900;
+    letter-spacing:0.02em;
+  }
+  .en{
+    font-family:'Space Grotesk',sans-serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- corner marker ---------- */
+  .corner{
+    position:absolute;width:18px;height:18px;
+  }
+  .corner::before,.corner::after{
+    content:"";position:absolute;background:var(--amber);
+  }
+  .corner::before{width:100%;height:2px;top:50%;transform:translateY(-50%);}
+  .corner::after{height:100%;width:2px;left:50%;transform:translateX(-50%);}
+  .corner.tl{top:14px;left:14px;}
+  .corner.tr{top:14px;right:14px;}
+  .corner.bl{bottom:14px;left:14px;}
+  .corner.br{bottom:14px;right:14px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      linear-gradient(180deg, rgba(18,26,44,0.92), rgba(18,26,44,0.97)),
+      var(--navy);
+    color:#EAF0FF;
+    padding:120px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 64px);
+    opacity:0.7;
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    width:520px;height:520px;
+    border:1px dashed rgba(74,108,247,0.35);
+    border-radius:50%;
+    top:-220px;right:-160px;
+  }
+  .hero-inner{position:relative;z-index:2;border:1px solid rgba(74,108,247,0.35);padding:56px 40px;}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;letter-spacing:0.22em;
+    color:var(--amber);
+    border:1px solid rgba(255,138,61,0.5);
+    padding:6px 14px;border-radius:2px;
+    margin-bottom:32px;
+  }
+  .hero-tag::before{content:"◆";font-size:10px;}
+  .hero h1{
+    font-size:clamp(32px,5vw,58px);
+    line-height:1.4;
+    margin-bottom:24px;
+  }
+  .hero h1 .accent{color:var(--amber);}
+  .hero p.lead{
+    font-size:16px;
+    max-width:600px;
+    color:#B9C4E0;
+    margin-bottom:12px;
+  }
+  .hero .meta-row{
+    display:flex;flex-wrap:wrap;gap:24px;
+    margin-top:40px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    color:#8FA0CC;
+  }
+  .hero .meta-row span b{color:#EAF0FF;font-weight:700;}
+
+  /* ---------- SECTION COMMON ---------- */
+  section{position:relative;padding:96px 0;}
+  .sec-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;letter-spacing:0.2em;
+    color:var(--indigo);
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:20px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--paper-line);}
+  .sec-title{
+    font-size:clamp(24px,3.4vw,36px);
+    color:var(--ink);
+    margin-bottom:48px;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{background:#fff;}
+  .understand .grid-box{
+    position:relative;
+    border:1px solid var(--paper-line);
+    padding:40px;
+    background:
+      linear-gradient(0deg, transparent 24px, var(--paper-line) 25px, transparent 26px),
+      linear-gradient(90deg, transparent 24px, var(--paper-line) 25px, transparent 26px);
+    background-size:25px 25px;
+    background-color:#FBFCFE;
+  }
+  .understand-cols{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;
+  }
+  .understand-cols h3{
+    font-size:20px;margin-bottom:20px;color:var(--blue-deep);
+  }
+  .req-list{list-style:none;}
+  .req-list li{
+    position:relative;
+    padding:14px 0 14px 28px;
+    border-bottom:1px dashed var(--paper-line);
+    font-size:15px;
+    color:var(--sub);
+  }
+  .req-list li:last-child{border-bottom:none;}
+  .req-list li::before{
+    content:"//";
+    position:absolute;left:0;top:14px;
+    color:var(--amber);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+  }
+  .understand-note{
+    background:var(--navy);
+    color:#DCE4F7;
+    padding:28px;
+    font-size:15px;
+    line-height:1.9;
+    border-left:4px solid var(--amber);
+  }
+  .understand-note b{color:#fff;}
+
+  /* ---------- VALUE CARDS ---------- */
+  .value{background:var(--paper);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .value-card{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--paper-line);
+    padding:36px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 30px rgba(37,51,90,0.12);
+  }
+  .value-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    color:var(--amber);
+    letter-spacing:0.15em;
+    margin-bottom:16px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:18px;
+    margin-bottom:14px;
+    color:var(--ink);
+  }
+  .value-card p{
+    font-size:14px;
+    color:var(--sub);
+  }
+  .value-card .bracket{
+    position:absolute;top:20px;right:20px;
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--paper-line);
+    font-size:22px;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .schedule{background:var(--navy);color:#EAF0FF;}
+  .schedule .sec-label{color:var(--amber);}
+  .schedule .sec-label::after{background:rgba(255,255,255,0.15);}
+  .schedule .sec-title{color:#fff;}
+  .timeline{
+    position:relative;
+    border-left:2px solid rgba(74,108,247,0.4);
+    margin-left:12px;
+    padding-left:36px;
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-44px;top:2px;
+    width:14px;height:14px;
+    background:var(--navy);
+    border:2px solid var(--amber);
+    border-radius:50%;
+  }
+  .t-period{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--amber);
+    font-size:13px;
+    letter-spacing:0.1em;
+    margin-bottom:6px;
+  }
+  .t-item h3{font-size:18px;margin-bottom:8px;color:#fff;}
+  .t-item p{font-size:14px;color:#AEBBDA;max-width:600px;}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:linear-gradient(135deg,#EFF3FF,#F4F6FA);
+    text-align:center;
+    padding:110px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:"{ }";
+    position:absolute;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:340px;
+    color:rgba(74,108,247,0.06);
+    top:-90px;left:50%;
+    transform:translateX(-50%);
+    font-weight:700;
+    pointer-events:none;
+  }
+  .closing-inner{position:relative;z-index:2;}
+  .closing h2{
+    font-size:clamp(26px,4vw,40px);
+    margin-bottom:20px;
+    color:var(--ink);
+  }
+  .closing p{
+    color:var(--sub);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:15px;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--navy);
+    color:#fff;
+    padding:18px 40px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    letter-spacing:0.08em;
+    border:1px solid var(--navy);
+    position:relative;
+    transition:background .25s ease,color .25s ease;
+  }
+  .cta-btn:hover{background:transparent;color:var(--navy);}
+  .cta-btn::after{content:"→";font-size:18px;}
+  .closing .budget-tag{
+    display:inline-block;
+    margin-top:28px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    color:var(--indigo);
+    border-top:1px solid var(--paper-line);
+    padding-top:16px;
+  }
+
+  footer{
+    background:var(--navy);
+    color:#7C89AE;
+    text-align:center;
+    padding:28px 0;
+    font-size:12px;
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .understand-cols{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:600px){
+    .hero{padding:90px 0 70px;}
+    .hero-inner{padding:36px 20px;}
+    section{padding:70px 0;}
+    .value-grid{grid-template-columns:1fr;}
+    .hero .meta-row{flex-direction:column;gap:10px;}
+    .closing::before{font-size:200px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="hero-tag">KAIROS PROPOSAL</div>
+      <h1>学びのサイトには、<br>学べる<span class="accent">構造</span>が要る。</h1>
+      <p class="lead">
+        デザインカンプを、そのまま「動くCMS」へ。<br>
+        WordPressオリジナルテーマ構築のご相談に、Kairosがコーディングでお応えします。
+      </p>
+      <p class="lead">貴社の求める「講座を探しやすく、学びやすいサイト」を、構造から丁寧に組み上げます。</p>
+      <div class="meta-row">
+        <span>CATEGORY <b>16</b></span>
+        <span>BUDGET <b>¥200,000 – ¥250,000</b></span>
+        <span>DUE <b>2025.09末 納品</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNDERSTANDING ===== -->
+<section class="understand">
+  <div class="wrap">
+    <div class="sec-label en">01 / UNDERSTANDING</div>
+    <h2 class="sec-title">ご依頼内容、こう理解しています。</h2>
+
+    <div class="grid-box">
+      <div class="understand-cols">
+        <div>
+          <h3>今回の募集要件</h3>
+          <ul class="req-list">
+            <li>デザイン支給あり、コーディングのみを担当</li>
+            <li>WordPressオリジナルテーマとしてゼロから構築</li>
+            <li>既存サイトの記事・ブログ移行作業を含む</li>
+            <li>CMS構築（カスタム投稿・カスタムフィールド想定）</li>
+            <li>Ajaxによるフロントエンド動作の実装</li>
+            <li>WP_Query等を用いた検索・絞り込みロジック</li>
+            <li>デザイン提供：6月下旬 → 納品：9月末</li>
+          </ul>
+        </div>
+        <div class="understand-note">
+          <p>
+            参考として挙げられている <b>「宣伝会議 マーケティング講座」</b> や <b>「Schoo」</b> のようなサイトは、
+            単なる静的な情報ページではなく、<b>「講座を探す・絞り込む・続きを読む」</b>という
+            回遊体験そのものが価値になっています。
+          </p>
+          <p style="margin-top:14px;">
+            つまり本件のコーディングは、見た目の再現度だけでなく、
+            <b>検索ロジックの精度</b>と<b>Ajaxによる快適さ</b>が成果物の質を左右する案件だと
+            捉えています。だからこそ、デザインの見た目再現と同じ熱量で、
+            裏側のCMS設計にも向き合います。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VALUE ===== -->
+<section class="value">
+  <div class="wrap">
+    <div class="sec-label en">02 / WHAT KAIROS BRINGS</div>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="bracket en">01</span>
+        <span class="value-num en">THEME</span>
+        <h3>WordPressオリジナルテーマ構築</h3>
+        <p>支給デザインをピクセル単位で再現しながら、保守しやすいテンプレート階層・関数設計でオリジナルテーマを一から構築します。</p>
+      </div>
+      <div class="value-card">
+        <span class="bracket en">02</span>
+        <span class="value-num en">CMS</span>
+        <h3>更新しやすいCMS設計</h3>
+        <p>カスタム投稿タイプ・カスタムフィールドを用い、運用担当者が迷わず更新できる管理画面構成を設計します。</p>
+      </div>
+      <div class="value-card">
+        <span class="bracket en">03</span>
+        <span class="value-num en">SEARCH</span>
+        <h3>WP_Queryによる検索・絞り込み</h3>
+        <p>講座・記事カテゴリなど複数条件の絞り込みを、パフォーマンスを意識したWP_Query設計で実装します。</p>
+      </div>
+      <div class="value-card">
+        <span class="bracket en">04</span>
+        <span class="value-num en">AJAX</span>
+        <h3>Ajaxフロントエンド実装</h3>
+        <p>ページ遷移を伴わない検索・もっと見る機能などを実装し、ストレスのない回遊体験を作ります。</p>
+      </div>
+      <div class="value-card">
+        <span class="bracket en">05</span>
+        <span class="value-num en">MIGRATE</span>
+        <h3>既存記事・ブログの丁寧な移行</h3>
+        <p>既存サイトの記事構造を確認した上で、URL設計・カテゴリ設計を含めて移行漏れのない形で対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="schedule">
+  <div class="wrap">
+    <div class="sec-label en">03 / SCHEDULE</div>
+    <h2 class="sec-title">進め方（想定スケジュール）</h2>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-period en">JUN — KICKOFF</div>
+        <h3>キックオフ・環境／構造設計</h3>
+        <p>デザインデータ受領後、テンプレート階層・カスタム投稿設計・検索要件のすり合わせを行います。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-period en">JUL — BUILD</div>
+        <h3>静的コーディング／テーマ実装</h3>
+        <p>各ページのマークアップとテーマファイルへの落とし込みを進め、レスポンシブ対応まで実施します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-period en">AUG — LOGIC</div>
+        <h3>WP_Query・Ajax実装</h3>
+        <p>検索・絞り込みロジックとAjax通信を実装し、動作検証を重ねながら精度を高めます。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-period en">SEP EARLY — MIGRATE</div>
+        <h3>既存記事・ブログの移行</h3>
+        <p>既存コンテンツの移行作業とカテゴリ・URL整備を行い、表示崩れがないか確認します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-period en">SEP END — DELIVERY</div>
+        <h3>最終確認・納品</h3>
+        <p>クロスブラウザ・実機確認を経て、9月末までにご納品いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap closing-inner">
+    <div class="sec-label en" style="justify-content:center;">04 / NEXT ACTION</div>
+    <h2>まずは、構造のすり合わせから始めませんか。</h2>
+    <p>
+      デザインの再現度と、検索・Ajaxまわりの実装力。<br>
+      その両立が必要な今回の案件、Kairosに一度お任せください。
+    </p>
+    <a href="#" class="cta-btn en">MESSAGE TO KAIROS</a>
+    <div class="budget-tag en">EST. BUDGET ¥200,000 – ¥250,000 / DELIVERY BY 2025.09</div>
+  </div>
+</section>
+
+<footer>
+  © KAIROS — WEB &amp; SYSTEM DEVELOPMENT TEAM
+</footer>
+
+</body>
+</html>
